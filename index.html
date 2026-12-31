@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a75bc">
+<title>Thermal Infrared (TIR) Image Resolution Enhancement | SAIIL</title>
+<meta name="description" content="Compare enhanced Landsat thermal infrared imagery with two references and request a test using a Landsat image ID or your own image.">
+<link rel="icon" href="images/SAIIL-favicon.png">
+<link rel="apple-touch-icon" href="images/SAIIL-favicon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#0c2945}
+.wrap{width:min(1200px,91%);margin:auto}
+header{background:linear-gradient(100deg,#0a75bc 55%,#065895);color:white}
+.row,nav,.actions,.tools,button,.btn,h2,footer a{display:flex;align-items:center;gap:12px}
+.row{justify-content:space-between}
+a{color:inherit;text-decoration:none}
+nav,footer{font-size:14px;font-weight:550;gap:30px}
+nav a:hover,footer a:hover{text-decoration:underline}
+.logo{display:block;width:265px;margin:8px 0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.intro{position:relative;overflow:hidden;padding:36px 0 28px;background:linear-gradient(110deg,white 60%,#ebf7ff)}
+#map{position:absolute;right:0;top:0;width:40%;height:100%;stroke:#65b3e2;stroke-width:.85;mask-image:linear-gradient(90deg,transparent,#0009)}
+.intro .wrap{position:relative}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,3.55vw,52px);line-height:1.09;letter-spacing:-.04em}
+h1 span{color:#0874bb;display:block}
+p{color:#425c73;max-width:900px;margin-top:16px}
+#request{background:#edf7ff;border:1px solid #cce6f8;padding:20px 24px;border-radius:12px;margin:24px 0 32px}
+h2{font-size:21px;letter-spacing:-.025em;line-height:1.25}
+button,.btn{justify-content:center;font:600 14px system-ui;cursor:pointer;border:0;color:inherit;background:none;border-radius:7px;gap:9px}
+.btn{background:#086db1;color:white;padding:14px 18px;border:1px solid #086db1}
+.btn+ .btn{color:#075f9e;background:white}
+.btn:hover{filter:brightness(.92)}
+button:hover{background:#ffffff24}
+:focus-visible{outline:3px solid #f3aa24;outline-offset:2px}
+#compare{border-radius:12px;overflow:hidden;background:#0c253e;color:white;box-shadow:0 8px 24px #102f481a}
+.bar{padding:15px 21px}
+.bar svg{color:#77d8ff;width:24px;height:24px}
+#refs,.tools{display:flex;background:#05192edb;border-radius:9px;padding:4px;gap:3px}
+#refs button{padding:9px 16px;color:#bed3e6}
+#refs [aria-pressed=true]{background:#107ec6;color:white}
+#stage{height:clamp(430px,65vh,850px);position:relative;overflow:hidden;isolation:isolate;user-select:none;touch-action:none;cursor:grab;background:#061728}
+#stage:active{cursor:grabbing}
+#stage img,#left{position:absolute;inset:0;pointer-events:none;transform-origin:0 0}
+#left{clip-path:inset(0 50% 0 0)}
+.tag,.tools,#slider,#status{position:absolute}
+.tag{top:18px;left:18px;background:#041525dc;padding:6px 12px;font-size:13px;font-weight:600;border-radius:5px;pointer-events:none}
+#label{left:auto;right:18px}
+#slider{left:50%;height:100%;width:46px;transform:translateX(-50%);cursor:ew-resize;display:grid;place-items:center;background:linear-gradient(90deg,transparent 21px,white 22px 24px,transparent 25px);filter:drop-shadow(0 1px 4px #0006)}
+#slider svg{background:white;color:#086db1;border-radius:50%;width:46px;height:46px;padding:9px}
+.tools{bottom:16px;right:16px}
+.tools button{width:39px;height:39px}
+output{text-align:center;min-width:53px;font:14px monospace}
+#status{inset:0;text-align:center;padding:100px 20px;background:#122f4a;touch-action:pan-y}
+#compare:has(#status:not([hidden])) #stage{height:235px;touch-action:pan-y}
+.hint{font-size:14px;color:#d3e6f5;padding:13px 20px;display:flex;gap:10px;align-items:center}
+footer{padding:32px 0;color:#225479;flex-wrap:wrap}
+@media(max-width:1120px){
+#request{flex-direction:column;align-items:start;gap:16px}
+p{max-width:76%}
+}
+@media(max-width:760px){
+.logo{width:205px}
+nav a:not(:last-child){display:none}
+.intro{padding:25px 0 20px}
+p{font-size:15px;max-width:none}
+#map{opacity:.25}
+#request{padding:16px;margin:16px 0 24px}
+.actions,.bar{flex-direction:column;align-items:stretch;width:100%}
+.btn{font-size:13px;padding:13px 5px;gap:6px}
+h2{font-size:18px}
+.bar{padding:14px}
+#refs button{flex:1;padding:10px 3px}
+#stage{height:clamp(270px,calc(91vw * var(--ratio,1) + 110px),65svh)}
+.tag{top:10px;left:9px;font-size:12px}
+#label{right:9px}
+.hint{font-size:13px;padding:12px}
+footer.row{gap:10px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+<a href="https://saiil.co.uk"><img class="logo" src="images/SAIIL-logo.png" alt="Surrey AI Imaging"></a>
+<nav><a href="#request">Request enhancement</a><a href="#compare">Compare images</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="intro">
+<svg id="map" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="wrap">
+<h1>Thermal Infrared (TIR) <span>Image Resolution Enhancement</span></h1>
+<p>SAIIL’s super-resolution methods bring out finer spatial detail in thermal, mid-wave and short-wave infrared imagery from missions including Landsat, ECOSTRESS, MODIS and ASTER. Explore how enhanced imagery can help distinguish field boundaries, trace wildfire activity and monitor heat patterns around energy infrastructure.</p>
+</div></div>
+<div class="wrap">
+<section id="request" class="row">
+<h2>Landsat TIR Image Enhancement Request</h2>
+<div class="actions">
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://forms.gle/hXfddAUwSgHjZX6u7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15m1-10H4v15h15v-6"/></svg>Provide Your Image ID</a>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://forms.gle/U7Y9wk2qqznLRcSX8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>Upload Your Image (Google Sign In Required)</a>
+</div></section>
+<section id="compare" aria-label="Image comparison">
+<div class="row bar">
+<h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5H3v14h5m8 0h5V5h-5"/></svg>Landsat TIR comparison</h2>
+<div id="refs" role="group" aria-label="Compare enhanced image with">
+<button aria-pressed="true">Reference 1</button><button aria-pressed="false">Reference 2</button>
+</div></div>
+<div id="stage">
+<div id="left"></div>
+<span class="tag">Enhanced</span><span class="tag" id="label">Reference 1</span>
+<div id="slider" role="slider" tabindex="0" aria-label="Enhanced image visible" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></div>
+<div class="tools">
+<button id="minus" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<output id="zoom">100%</output>
+<button id="plus" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+</div>
+<div id="status" role="status">Loading comparison…</div>
+</div>
+<div class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>Drag the divider to compare. Pinch with two fingers or use + / − to zoom. Drag the image to pan.</div>
+</section>
+<footer id="contact" class="row">
+<a href="https://saiil.co.uk">Surrey AI Imaging Ltd · saiil.co.uk</a>
+<a href="mailto:yu.tao@saiil.co.uk">Dr Yu Tao, Technical Director · yu.tao@saiil.co.uk</a>
+</footer>
+</div></main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+for(let i=-22;i<45;i++){
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  const x=i*10;
+  path.setAttribute('d',`M${260+x} -5 C${150+x} 75 ${460+x*1.1} 91 ${330+x} 164 S${220+x*.8} 225 ${245+x} 310`);
+  byId('map').append(path);
+}
+const sources=['images/image-1.png','images/image-2.png','images/image-3.png'];
+const stage=byId('stage'), slider=byId('slider'), left=byId('left'), message=byId('status');
+const buttons=[...document.querySelectorAll('#refs button')];
+const images=sources.map((src,i)=>{
+  const img=new Image();
+  img.alt=i ? buttons[i-1].textContent : 'Enhanced Landsat TIR image';
+  img.src=src;
+  return img;
+});
+const enhanced=images[0];
+left.append(enhanced);
+let ref, z=1, x=0, y=0, split=50, ready=false;
+const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
+function divide(n){
+  split=clamp(n,0,100);
+  slider.style.left=split+'%';
+  left.style.clipPath='inset(0 '+(100-split)+'% 0 0)';
+  slider.setAttribute('aria-valuenow',Math.round(split));
+  slider.setAttribute('aria-valuetext',Math.round(split)+'% enhanced');
+  left.nextElementSibling.style.visibility=split*stage.clientWidth/100<130?'hidden':'visible';
+  byId('label').style.visibility=(100-split)*stage.clientWidth/100<135?'hidden':'visible';
+}
+// Scale both layers from the same origin. At 100% the whole scene fits.
+function draw(){
+  if(!ready)return;
+  const w=stage.clientWidth,h=stage.clientHeight;
+  const scale=Math.min(w/enhanced.naturalWidth,h/enhanced.naturalHeight)*z;
+  const dx=Math.max(0,(enhanced.naturalWidth*scale-w)/2);
+  const dy=Math.max(0,(enhanced.naturalHeight*scale-h)/2);
+  x=clamp(x,-dx,dx); y=clamp(y,-dy,dy);
+  enhanced.style.transform=ref.style.transform=`translate(${w/2+x}px,${h/2+y}px) scale(${scale}) translate(-50%,-50%)`;
+  byId('zoom').textContent=Math.round(z*100)+'%';
+  divide(split);
+}
+function select(i){
+  ref=images[i+1];
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  byId('label').textContent=ref.alt;
+  const pair=[enhanced,ref];
+  ready=false;
+  message.hidden=false;
+  if(pair.some(img=>!img.complete)){message.textContent='Loading comparison…';return}
+  if(pair.some(img=>!img.naturalWidth)){message.textContent='This comparison is currently unavailable.';return}
+  if(enhanced.naturalWidth!==ref.naturalWidth || enhanced.naturalHeight!==ref.naturalHeight){
+    message.textContent='The image dimensions do not match.';return;
+  }
+  stage.querySelector(':scope > img')?.remove();
+  stage.prepend(ref);
+  stage.style.setProperty("--ratio",enhanced.naturalHeight/enhanced.naturalWidth);
+  message.hidden=true;
+  ready=true;
+  draw();
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));
+images.forEach(img=>img.onload=img.onerror=()=>select(images.indexOf(ref)-1));
+select(0);
+new ResizeObserver(draw).observe(stage);
+function magnify(value,px=0,py=0){
+  const next=clamp(value,1,16);
+  x=px+(x-px)*next/z; y=py+(y-py)*next/z;
+  z=next; draw();
+}
+byId('plus').onclick=()=>magnify(z*1.5);
+byId('minus').onclick=()=>magnify(z/1.5);
+byId('reset').onclick=()=>{x=y=0;z=1;divide(50);draw()};
+slider.onkeydown=e=>{
+  const keys={ArrowLeft:split-2,ArrowDown:split-2,ArrowRight:split+2,ArrowUp:split+2,Home:0,End:100};
+  if(Object.hasOwn(keys,e.key)){e.preventDefault();divide(keys[e.key])}
+};
+function point(e){
+  const box=stage.getBoundingClientRect();
+  return {x:e.clientX-box.left-box.width/2,y:e.clientY-box.top-box.height/2};
+}
+stage.addEventListener('wheel',e=>{
+  if(!ready || !(e.ctrlKey||e.metaKey))return;
+  e.preventDefault();
+  const p=point(e);
+  magnify(z*Math.exp(-e.deltaY*.01),p.x,p.y);
+},{passive:false});
+const pointers=new Map();
+let sliding=false;
+function gesture(){
+  const [a,b]=pointers.values();
+  return b ? {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}:a;
+}
+stage.onpointerdown=e=>{
+  if(!ready||e.button!==0||e.target.closest('.tools')||pointers.size>=2)return;
+  sliding=!pointers.size && !!e.target.closest('#slider');
+  pointers.set(e.pointerId,point(e));
+  stage.setPointerCapture(e.pointerId);
+};
+stage.onpointermove=e=>{
+  if(!pointers.has(e.pointerId))return;
+  const a=gesture();
+  pointers.set(e.pointerId,point(e));
+  const b=gesture();
+  if(sliding){divide(50+100*b.x/stage.clientWidth);return}
+  x+=b.x-a.x; y+=b.y-a.y;
+  if(b.d)magnify(z*b.d/a.d,b.x,b.y);
+  else draw();
+};
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>pointers.delete(e.pointerId);
+</script>
+</body></html>
