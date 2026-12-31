@@ -116,7 +116,7 @@ footer.row{gap:10px}
 <div class="row bar">
 <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5H3v14h5m8 0h5V5h-5"/></svg>Our Enhanced Landsat TIR Image</h2>
 <div id="refs" role="group" aria-label="Compare enhanced image with">
-<button aria-pressed="true">Compare with original 30m Landsat TIR band image</button><button aria-pressed="false">Compare with 30 cm satellite image</button>
+<button aria-pressed="true">Compare with original 30m Landsat TIR band image</button><button aria-pressed="false">Compare with historical 30cm satellite RGB image</button>
 </div></div>
 <div id="stage">
 <div id="left"></div>
@@ -155,7 +155,7 @@ const satelliteLabel = [satellite.resolution,satellite.name].filter(Boolean).joi
 const sources=['images/image-1.png','images/image-2.png','images/image-3.png'];
 const stage=byId('stage'), slider=byId('slider'), left=byId('left'), message=byId('status');
 const buttons=[...document.querySelectorAll('#refs button')];
-buttons[1].textContent='Compare with 30 cm historical satellite RGB image';
+buttons[1].textContent='Compare with historical 30 cm satellite RGB image';
 const images=sources.map((src,i)=>{
   const img=new Image();
   img.alt=['Enhanced Landsat TIR image','Landsat 100 m',satelliteLabel[0].toUpperCase()+satelliteLabel.slice(1)][i];
