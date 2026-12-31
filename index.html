@@ -11,7 +11,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#0c2945}
-.wrap{width:91%;margin:auto}
+.wrap{width:min(1200px,100%);margin:auto}
 header{background:linear-gradient(100deg,#0a75bc 55%,#065895);color:white}
 .row,.actions,.tools,button,.btn,h2,footer a{display:flex;align-items:center;gap:12px}
 .row{justify-content:space-between}
@@ -59,6 +59,7 @@ output{text-align:center;min-width:53px;font:14px monospace}
 footer{padding:32px 0;color:#225479;flex-wrap:wrap}
 @media(max-width:1120px){
 #request{flex-direction:column;align-items:start;gap:16px}
+p{max-width:100%}
 }
 @media(max-width:760px){
 .logo{width:205px}
