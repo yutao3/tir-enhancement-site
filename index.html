@@ -120,7 +120,7 @@ footer.row{gap:10px}
 </div></div>
 <div id="stage">
 <div id="left"></div>
-<span class="tag">SAIIL's Enhanced</span><span class="tag" id="label">Landsat 100 m</span>
+<span class="tag">SAIIL's Enhanced</span><span class="tag" id="label">Landsat 30 m</span>
 <div id="slider" role="slider" tabindex="0" aria-label="Enhanced image visible" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></div>
 <div class="tools">
@@ -158,7 +158,7 @@ const buttons=[...document.querySelectorAll('#refs button')];
 buttons[1].textContent='Compare with historical 30 cm satellite RGB image';
 const images=sources.map((src,i)=>{
   const img=new Image();
-  img.alt=['Enhanced Landsat TIR image','Landsat 100 m',satelliteLabel[0].toUpperCase()+satelliteLabel.slice(1)][i];
+  img.alt=['Enhanced Landsat TIR image','Landsat 30 m',satelliteLabel[0].toUpperCase()+satelliteLabel.slice(1)][i];
   // Defer the third large PNG until the visitor selects it.
   if(i<2)img.src=src;
   return img;
