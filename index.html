@@ -13,21 +13,21 @@
 body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#0c2945}
 .wrap{width:min(1200px,91%);margin:auto}
 header{background:linear-gradient(100deg,#0a75bc 55%,#065895);color:white}
-.row,nav,.actions,.tools,button,.btn,h2,footer a{display:flex;align-items:center;gap:12px}
+.row,.actions,.tools,button,.btn,h2,footer a{display:flex;align-items:center;gap:12px}
 .row{justify-content:space-between}
 a{color:inherit;text-decoration:none}
-nav,footer{font-size:14px;font-weight:550;gap:30px}
-nav a:hover,footer a:hover{text-decoration:underline}
+footer{font-size:14px;font-weight:550;gap:30px}
+footer a:hover{text-decoration:underline}
 .logo{display:block;width:265px;margin:8px 0}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.intro{position:relative;overflow:hidden;padding:36px 0 28px;background:linear-gradient(110deg,white 60%,#ebf7ff)}
+.intro{position:relative;overflow:hidden;padding:24px 0 20px;background:linear-gradient(110deg,white 60%,#ebf7ff)}
 #map{position:absolute;right:0;top:0;width:40%;height:100%;stroke:#65b3e2;stroke-width:.85;mask-image:linear-gradient(90deg,transparent,#0009)}
 .intro .wrap{position:relative}
 h1,h2,p{margin:0}
-h1{font-size:clamp(34px,3.55vw,52px);line-height:1.09;letter-spacing:-.04em}
-h1 span{color:#0874bb;display:block}
+h1{font-size:clamp(23px,3.25vw,43px);line-height:1.09;letter-spacing:-.04em}
+@media(max-width:690px){h1{text-wrap:balance}}
 p{color:#425c73;max-width:900px;margin-top:16px}
-#request{background:#edf7ff;border:1px solid #cce6f8;padding:20px 24px;border-radius:12px;margin:24px 0 32px}
+#request{background:#edf7ff;border:1px solid #cce6f8;padding:20px 24px;border-radius:12px;margin:18px 0 24px}
 h2{font-size:21px;letter-spacing:-.025em;line-height:1.25}
 button,.btn{justify-content:center;font:600 14px system-ui;cursor:pointer;border:0;color:inherit;background:none;border-radius:7px;gap:9px}
 .btn{background:#086db1;color:white;padding:14px 18px;border:1px solid #086db1}
@@ -41,7 +41,7 @@ button:hover{background:#ffffff24}
 #refs,.tools{display:flex;background:#05192edb;border-radius:9px;padding:4px;gap:3px}
 #refs button{padding:9px 16px;color:#bed3e6}
 #refs [aria-pressed=true]{background:#107ec6;color:white}
-#stage{height:clamp(430px,65vh,850px);position:relative;overflow:hidden;isolation:isolate;user-select:none;touch-action:none;cursor:grab;background:#061728}
+#stage{aspect-ratio:3/2;width:100%;position:relative;overflow:hidden;isolation:isolate;user-select:none;touch-action:none;cursor:grab;background:#061728}
 #stage:active{cursor:grabbing}
 #stage img,#left{position:absolute;inset:0;pointer-events:none;transform-origin:0 0}
 #left{clip-path:inset(0 50% 0 0)}
@@ -54,7 +54,7 @@ button:hover{background:#ffffff24}
 .tools button{width:39px;height:39px}
 output{text-align:center;min-width:53px;font:14px monospace}
 #status{inset:0;text-align:center;padding:100px 20px;background:#122f4a;touch-action:pan-y}
-#compare:has(#status:not([hidden])) #stage{height:235px;touch-action:pan-y}
+#compare:has(#status:not([hidden])) #stage{aspect-ratio:auto;height:235px;touch-action:pan-y}
 .hint{font-size:14px;color:#d3e6f5;padding:13px 20px;display:flex;gap:10px;align-items:center}
 footer{padding:32px 0;color:#225479;flex-wrap:wrap}
 @media(max-width:1120px){
@@ -63,7 +63,7 @@ p{max-width:76%}
 }
 @media(max-width:760px){
 .logo{width:205px}
-nav a:not(:last-child){display:none}
+
 .intro{padding:25px 0 20px}
 p{font-size:15px;max-width:none}
 #map{opacity:.25}
@@ -73,24 +73,36 @@ p{font-size:15px;max-width:none}
 h2{font-size:18px}
 .bar{padding:14px}
 #refs button{flex:1;padding:10px 3px}
-#stage{height:clamp(270px,calc(91vw * var(--ratio,1) + 110px),65svh)}
+
 .tag{top:10px;left:9px;font-size:12px}
 #label{right:9px}
 .hint{font-size:13px;padding:12px}
 footer.row{gap:10px}
+}
+#credit{padding:8px 20px;font-size:13px;background:#061728}
+@media(max-width:1050px){
+ .bar{flex-direction:column;align-items:stretch}
+ #refs button{flex:1}
+}
+@media(max-width:640px){
+ #refs{flex-direction:column}
+ #refs button{font-size:13px}
+ .tools{bottom:6px;right:6px;padding:1px}
+ .tag{font-size:11px;padding:4px 6px}
+ #slider svg{width:36px;height:36px;padding:6px}
 }
 </style>
 </head>
 <body>
 <header><div class="wrap row">
 <a href="https://saiil.co.uk"><img class="logo" src="images/SAIIL-logo.png" alt="Surrey AI Imaging"></a>
-<nav><a href="#request">Request enhancement</a><a href="#compare">Compare images</a><a href="#contact">Contact</a></nav>
+
 </div></header>
 <main>
 <div class="intro">
 <svg id="map" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div class="wrap">
-<h1>Thermal Infrared (TIR) <span>Image Resolution Enhancement</span></h1>
+<h1>Thermal Infrared (TIR) Image Resolution Enhancement</h1>
 <p>SAIIL’s super-resolution methods bring out finer spatial detail in thermal, mid-wave and short-wave infrared imagery from missions including Landsat, ECOSTRESS, MODIS and ASTER. Explore how enhanced imagery can help distinguish field boundaries, trace wildfire activity and monitor heat patterns around energy infrastructure.</p>
 </div></div>
 <div class="wrap">
@@ -104,11 +116,11 @@ footer.row{gap:10px}
 <div class="row bar">
 <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5H3v14h5m8 0h5V5h-5"/></svg>Landsat TIR comparison</h2>
 <div id="refs" role="group" aria-label="Compare enhanced image with">
-<button aria-pressed="true">Reference 1</button><button aria-pressed="false">Reference 2</button>
+<button aria-pressed="true">Compare with original 100 m Landsat image</button><button aria-pressed="false">Compare with satellite image</button>
 </div></div>
 <div id="stage">
 <div id="left"></div>
-<span class="tag">Enhanced</span><span class="tag" id="label">Reference 1</span>
+<span class="tag">Enhanced</span><span class="tag" id="label">Landsat 100 m</span>
 <div id="slider" role="slider" tabindex="0" aria-label="Enhanced image visible" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></div>
 <div class="tools">
@@ -119,11 +131,12 @@ footer.row{gap:10px}
 </div>
 <div id="status" role="status">Loading comparison…</div>
 </div>
+<div id="credit" hidden></div>
 <div class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>Drag the divider to compare. Pinch with two fingers or use + / − to zoom. Drag the image to pan.</div>
 </section>
 <footer id="contact" class="row">
-<a href="https://saiil.co.uk">Surrey AI Imaging Ltd · saiil.co.uk</a>
-<a href="mailto:yu.tao@saiil.co.uk">Dr Yu Tao, Technical Director · yu.tao@saiil.co.uk</a>
+<a href="https://saiil.co.uk">Surrey AI Imaging Limited</a>
+<a href="mailto:yu.tao@saiil.co.uk">Contact: Dr. Yu Tao</a>
 </footer>
 </div></main>
 <script>
@@ -135,13 +148,19 @@ for(let i=-22;i<45;i++){
   path.setAttribute('d',`M${260+x} -5 C${150+x} 75 ${460+x*1.1} 91 ${330+x} 164 S${220+x*.8} 225 ${245+x} 310`);
   byId('map').append(path);
 }
+// Use image-3.png only with permission for public promotional use.
+// Enter the verified resolution and required attribution for your licensed source.
+const satellite = {name:'satellite', resolution:'', credit:''};
+const satelliteLabel = [satellite.resolution,satellite.name].filter(Boolean).join(' ');
 const sources=['images/image-1.png','images/image-2.png','images/image-3.png'];
 const stage=byId('stage'), slider=byId('slider'), left=byId('left'), message=byId('status');
 const buttons=[...document.querySelectorAll('#refs button')];
+buttons[1].textContent='Compare with '+satelliteLabel+' image';
 const images=sources.map((src,i)=>{
   const img=new Image();
-  img.alt=i ? buttons[i-1].textContent : 'Enhanced Landsat TIR image';
-  img.src=src;
+  img.alt=['Enhanced Landsat TIR image','Landsat 100 m',satelliteLabel[0].toUpperCase()+satelliteLabel.slice(1)][i];
+  // Defer the third large PNG until the visitor selects it.
+  if(i<2)img.src=src;
   return img;
 });
 const enhanced=images[0];
@@ -155,7 +174,7 @@ function divide(n){
   slider.setAttribute('aria-valuenow',Math.round(split));
   slider.setAttribute('aria-valuetext',Math.round(split)+'% enhanced');
   left.nextElementSibling.style.visibility=split*stage.clientWidth/100<130?'hidden':'visible';
-  byId('label').style.visibility=(100-split)*stage.clientWidth/100<135?'hidden':'visible';
+  byId('label').style.visibility=(100-split)*stage.clientWidth/100<byId('label').offsetWidth+32?'hidden':'visible';
 }
 // Scale both layers from the same origin. At 100% the whole scene fits.
 function draw(){
@@ -171,6 +190,9 @@ function draw(){
 }
 function select(i){
   ref=images[i+1];
+  if(!ref.hasAttribute('src'))ref.src=sources[i+1];
+  byId('credit').textContent=satellite.credit;
+  byId('credit').hidden=i!==1 || !satellite.credit;
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   byId('label').textContent=ref.alt;
   const pair=[enhanced,ref];
@@ -183,7 +205,7 @@ function select(i){
   }
   stage.querySelector(':scope > img')?.remove();
   stage.prepend(ref);
-  stage.style.setProperty("--ratio",enhanced.naturalHeight/enhanced.naturalWidth);
+
   message.hidden=true;
   ready=true;
   draw();
@@ -193,7 +215,7 @@ images.forEach(img=>img.onload=img.onerror=()=>select(images.indexOf(ref)-1));
 select(0);
 new ResizeObserver(draw).observe(stage);
 function magnify(value,px=0,py=0){
-  const next=clamp(value,1,16);
+  const next=clamp(value,1,32);
   x=px+(x-px)*next/z; y=py+(y-py)*next/z;
   z=next; draw();
 }
