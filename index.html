@@ -11,7 +11,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#0c2945}
-.wrap{width:min(1200px,100%);margin:auto}
+.wrap{width:min(1200px,91%);margin:auto}
 header{background:linear-gradient(100deg,#0a75bc 55%,#065895);color:white}
 .row,.actions,.tools,button,.btn,h2,footer a{display:flex;align-items:center;gap:12px}
 .row{justify-content:space-between}
@@ -26,7 +26,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 h1,h2,p{margin:0}
 h1{font-size:clamp(23px,3.25vw,43px);line-height:1.09;letter-spacing:-.04em}
 @media(max-width:690px){h1{text-wrap:balance}}
-p{color:#425c73;max-width:100%;margin-top:16px}
+p{color:#425c73;max-width:900px;margin-top:16px}
 #request{background:#edf7ff;border:1px solid #cce6f8;padding:20px 24px;border-radius:12px;margin:18px 0 24px}
 h2{font-size:21px;letter-spacing:-.025em;line-height:1.25}
 button,.btn{justify-content:center;font:600 14px system-ui;cursor:pointer;border:0;color:inherit;background:none;border-radius:7px;gap:9px}
@@ -59,7 +59,7 @@ output{text-align:center;min-width:53px;font:14px monospace}
 footer{padding:32px 0;color:#225479;flex-wrap:wrap}
 @media(max-width:1120px){
 #request{flex-direction:column;align-items:start;gap:16px}
-p{max-width:100%}
+p{max-width:76%}
 }
 @media(max-width:760px){
 .logo{width:205px}
@@ -91,6 +91,22 @@ footer.row{gap:10px}
  .tag{font-size:11px;padding:4px 6px}
  #slider svg{width:36px;height:36px;padding:6px}
 }
+/* Full-screen comparison */
+#compare.expanded{
+  position:fixed;inset:0;z-index:1000;width:100%;height:100%;
+  display:flex;flex-direction:column;border-radius:0;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+}
+#compare.expanded #stage{flex:1 1 0;min-height:0;aspect-ratio:auto}
+#compare.expanded .tools{z-index:1}
+#compare.expanded .bar{padding:7px 12px}
+#compare.expanded .hint{display:none}
+html:has(#compare.expanded){overflow:hidden}
+@media(max-width:1050px),(max-height:500px){
+  #compare.expanded h2{display:none}
+  #compare.expanded #refs{width:100%;flex-direction:row}
+  #compare.expanded #refs button{flex:1;padding:6px 4px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -103,30 +119,31 @@ footer.row{gap:10px}
 <svg id="map" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div class="wrap">
 <h1>Thermal Infrared (TIR) Image Resolution Enhancement</h1>
-<p>SAIIL’s cutting-edge resolution enhancement methods bring out finer spatial detail in thermal, mid-wave and short-wave infrared imagery from missions including Landsat, ECOSTRESS, MODIS, Sentinel-2 and ASTER. Explore how resolution enhanced imagery can help distinguish field boundaries, trace wildfire activity and monitor heat patterns around energy infrastructure.</p>
+<p>SAIIL’s super-resolution methods bring out finer spatial detail in thermal, mid-wave and short-wave infrared imagery from missions including Landsat, ECOSTRESS, MODIS and ASTER. Explore how enhanced imagery can help distinguish field boundaries, trace wildfire activity and monitor heat patterns around energy infrastructure.</p>
 </div></div>
 <div class="wrap">
 <section id="request" class="row">
-<h2>Request a Free Enhancement Test for Your Own Satellite TIR Imagery</h2>
+<h2>Landsat TIR Image Enhancement Request</h2>
 <div class="actions">
-<a class="btn" target="_blank" rel="noopener noreferrer" href="https://forms.gle/hXfddAUwSgHjZX6u7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15m1-10H4v15h15v-6"/></svg>Provide an Image ID</a>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://forms.gle/hXfddAUwSgHjZX6u7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15m1-10H4v15h15v-6"/></svg>Provide Your Image ID</a>
 <a class="btn" target="_blank" rel="noopener noreferrer" href="https://forms.gle/U7Y9wk2qqznLRcSX8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>Upload Your Image (Google Sign In Required)</a>
 </div></section>
 <section id="compare" aria-label="Image comparison">
 <div class="row bar">
-<h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5H3v14h5m8 0h5V5h-5"/></svg>Our Enhanced Landsat TIR Image</h2>
+<h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 5H3v14h5m8 0h5V5h-5"/></svg>Landsat TIR comparison</h2>
 <div id="refs" role="group" aria-label="Compare enhanced image with">
-<button aria-pressed="true">Compare with original 30m Landsat TIR band image</button><button aria-pressed="false">Compare with historical 30cm satellite RGB image</button>
+<button aria-pressed="true">Compare with original 100 m Landsat image</button><button aria-pressed="false">Compare with satellite image</button>
 </div></div>
 <div id="stage">
 <div id="left"></div>
-<span class="tag">SAIIL's Enhanced</span><span class="tag" id="label">Landsat 30 m</span>
+<span class="tag">Enhanced</span><span class="tag" id="label">Landsat 100 m</span>
 <div id="slider" role="slider" tabindex="0" aria-label="Enhanced image visible" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></div>
 <div class="tools">
 <button id="minus" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
 <output id="zoom">100%</output>
 <button id="plus" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="fullView" type="button" aria-label="Enter full screen" title="Enter full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
 <button id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
 </div>
 <div id="status" role="status">Loading comparison…</div>
@@ -155,10 +172,10 @@ const satelliteLabel = [satellite.resolution,satellite.name].filter(Boolean).joi
 const sources=['images/image-1.png','images/image-2.png','images/image-3.png'];
 const stage=byId('stage'), slider=byId('slider'), left=byId('left'), message=byId('status');
 const buttons=[...document.querySelectorAll('#refs button')];
-buttons[1].textContent='Compare with historical 30 cm satellite RGB image';
+buttons[1].textContent='Compare with '+satelliteLabel+' image';
 const images=sources.map((src,i)=>{
   const img=new Image();
-  img.alt=['Enhanced Landsat TIR image','Landsat 30 m',satelliteLabel[0].toUpperCase()+satelliteLabel.slice(1)][i];
+  img.alt=['Enhanced Landsat TIR image','Landsat 100 m',satelliteLabel[0].toUpperCase()+satelliteLabel.slice(1)][i];
   // Defer the third large PNG until the visitor selects it.
   if(i<2)img.src=src;
   return img;
@@ -259,5 +276,38 @@ stage.onpointermove=e=>{
   else draw();
 };
 stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>pointers.delete(e.pointerId);
+
+// Expand only the comparison, retaining the slider, zoom and reference controls.
+const comparison=byId('compare'), fullView=byId('fullView');
+function setExpanded(active){
+  comparison.classList.toggle('expanded',active);
+  fullView.title=active?'Exit full screen':'Enter full screen';
+  fullView.setAttribute('aria-label',fullView.title);
+  fullView.querySelector('path').setAttribute('d',active
+    ? 'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5'
+    : 'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5');
+}
+document.addEventListener('fullscreenchange',()=>{
+  setExpanded(document.fullscreenElement===comparison);
+});
+fullView.onclick=async()=>{
+  if(document.fullscreenElement===comparison){
+    await document.exitFullscreen();
+  }else if(comparison.classList.contains('expanded')){
+    setExpanded(false);
+  }else{
+    try{
+      await comparison.requestFullscreen();
+    }catch{
+      // Fill the browser viewport when native full screen is unavailable.
+      setExpanded(true);
+    }
+  }
+};
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && !document.fullscreenElement && comparison.classList.contains('expanded')){
+    setExpanded(false);
+  }
+});
 </script>
 </body></html>
